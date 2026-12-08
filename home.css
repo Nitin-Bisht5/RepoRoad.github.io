@@ -1,0 +1,516 @@
+/* =====================================================
+   RepoRoad - HOME PAGE styles (only index.html uses these)
+   Load AFTER style.css:
+     <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="home.css">
+   Sections: 5 Hero, 6 How it works, 7 Categories,
+             8 Call to action, 10 Phone layout (home only)
+   ===================================================== */
+
+
+/* ---------- 5. HERO (top section) ---------- */
+.hero {
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 48px max(20px, calc((100% - 1320px) / 2)) 72px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+
+    gap: 48px;
+    align-items: center;
+
+    min-height: 650px;
+
+    background-image: url("roadbg.png");
+    background-size: cover;
+    background-position: center 65%;
+    background-repeat: no-repeat;
+}
+
+.cone {
+    position: absolute;
+    bottom: 25px;
+    right: 45px;
+    width: 110px;
+    z-index: 1;
+}
+
+/* flex: 1 1 420px means: grow (1), shrink (1), and START at 420px wide.
+   Two boxes of 420px need ~890px, so on narrow screens they stack automatically.
+   That is responsive design without any extra code. */
+.hero__text {
+     width: 100%;
+    max-width: 650px;
+    min-width: 0;
+    justify-self: center;
+}
+
+.hero__recent {
+    width: 100%;
+    max-width: 560px;
+    min-width: 0;
+
+    position: relative;
+    overflow: hidden;
+
+    justify-self: center;
+}
+
+.hero h1 {
+    /* clamp(min, ideal, max): the font grows with the screen width (6vw)
+     but never goes below 36px or above 56px. */
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.08;
+    margin-bottom: 18px;
+}
+
+.hero__lead {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 480px;
+    /* keeps lines short and easy to read */
+    margin-bottom: 30px;
+}
+
+.hero__actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* The map box */
+.hero__map {
+    opacity: none;
+    border-radius: 20px;
+    /* padding: 20px; */
+}
+
+.hero__map svg {
+    display: block;
+    /* removes a small gap that appears under inline images */
+    width: 100%;
+    height: auto;
+    /* keeps the picture's shape when width changes */
+    border-radius: 12px;
+    background: #0E3631;
+}
+
+/* Things inside the SVG picture are styled with CSS too */
+.map-grid {
+    stroke: #1B5249;
+    stroke-width: 1;
+    fill: none;
+}
+
+.map-road {
+    stroke: #2A6B60;
+    stroke-width: 30;
+    stroke-linecap: round;
+    fill: none;
+}
+
+/* The .pin--xxx classes are shared: they colour the SVG circles AND the legend dots.
+   "fill" is the colour inside an SVG shape; "background" is for normal HTML boxes. */
+.pin {
+    stroke: var(--bg);
+    stroke-width: 3;
+}
+
+.pin--pothole {
+    fill: var(--c-pothole);
+    background: var(--c-pothole);
+}
+
+.pin--water {
+    fill: var(--c-water);
+    background: var(--c-water);
+}
+
+.pin--damage {
+    fill: var(--c-damage);
+    background: var(--c-damage);
+}
+
+.pin--light {
+    fill: var(--c-light);
+    background: var(--c-light);
+}
+
+.pin--manhole {
+    fill: var(--c-manhole);
+    background: var(--c-manhole);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    /* row gap 8px, column gap 18px */
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* 50% radius turns a square into a circle */
+
+
+/* ---------- 6. HOW IT WORKS ---------- */
+.how {
+    background: var(--bg-soft);
+    padding: 72px 0;
+}
+
+.how h2,
+.types h2 {
+    font-size: clamp(26px, 4vw, 34px);
+    margin-bottom: 8px;
+}
+
+.section-sub {
+    color: #A9CFC4;
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+/* CSS Grid: auto-fit + minmax creates as many columns as fit.
+   Each column is at least 230px wide, and they share the extra space equally (1fr).
+   On a big screen: 4 columns. On a tablet: 2. On a phone: 1. No media query needed. */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Automatic step numbers using a CSS counter - no need to type 1, 2, 3, 4 in the HTML.
+   counter-reset starts a counter at 0; each li adds 1; ::before prints the number. */
+.steps {
+    counter-reset: step;
+}
+
+.steps .card {
+    counter-increment: step;
+}
+
+.steps .card::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-head);
+    font-size: 30px;
+    font-weight: 700;
+    color: #6EE7B7;
+}
+
+
+/* ---------- 7. CATEGORIES ---------- */
+.types {
+    padding-top: 72px;
+    padding-bottom: 40px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chips a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: #fff;
+    font-weight: 500;
+    padding: 12px 22px;
+    border-radius: 999px;
+    /* a very large radius makes fully rounded "pill" ends */
+}
+
+.chips a:hover {
+    border-color: var(--accent);
+}
+
+
+/* ---------- 8. CALL TO ACTION ---------- */
+.cta {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 24px;
+    padding: 48px 40px;
+    margin: 32px 0 72px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    /* text on the left, button on the right */
+}
+
+.cta>div {
+    flex: 1 1 360px;
+}
+
+/* ">" means only the div directly inside .cta */
+.cta h2 {
+    color: var(--accent-ink);
+    font-size: clamp(24px, 4vw, 32px);
+    margin-bottom: 8px;
+}
+
+.cta p {
+    font-size: 17px;
+}
+
+
+/* ---------- 10. PHONE LAYOUT (home page only) ----------
+   The shared menu rules are in style.css. These are only for the home sections. */
+@media (max-width: 720px) {
+
+    .how {
+        padding: 48px 0;
+    }
+
+    .cta {
+        padding: 32px 24px;
+    }
+}
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+
+        padding: 50px 24px;
+    }
+
+    .hero__text,
+    .hero__recent {
+        width: 100%;
+        max-width: 650px;
+
+        justify-self: center;
+    }
+
+}
+@media (max-width: 500px) {
+
+    .hero {
+        padding: 35px 16px;
+        gap: 30px;
+    }
+
+    .hero__text h1 {
+        font-size: 36px;
+    }
+
+    .hero__lead {
+        font-size: 16px;
+    }
+
+    .hero__actions {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* Main card */
+.reports-card {
+    width: 100%;
+    max-width: 680px;
+    padding: 25px;
+    box-sizing: border-box;
+
+    background: rgba(17, 65, 56, 0.75);
+    border: 1px solid rgba(65, 190, 155, 0.35);
+    border-radius: 22px;
+
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+
+    color: #f4fffb;
+}
+
+/* Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-title h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.megaphone {
+    font-size: 25px;
+}
+
+.viewall {
+    text-decoration: none;
+    color: #a9dccc;
+    background: rgba(36, 139, 112, 0.25);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+.viewall:hover {
+    border: 1.5px solid var(--accent);
+    color:#c5e6da
+}
+
+/* Report list */
+.report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.report-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 18px;
+
+    padding: 12px;
+    border-radius: 16px;
+
+    background: rgba(35, 105, 89, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.035);
+}
+
+
+/* Report details */
+.report-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.report-info h3 {
+    font-size: 18px;
+    margin: 0 0 9px;
+}
+
+.report-info p {
+    font-size: 14px;
+    color: #b8d9ce;
+    margin: 6px 0;
+}
+
+/* Status labels */
+.status {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 13px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.reported {
+    color: #ffe18a;
+    background: rgba(240, 181, 38, 0.2);
+}
+
+.review {
+    color: #91caff;
+    background: rgba(57, 145, 225, 0.2);
+}
+
+.resolved {
+    color: #77e5b5;
+    background: rgba(37, 190, 130, 0.2);
+}
+
+/* Footer */
+.card-footer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card-footer span {
+    height: 1px;
+    flex: 1;
+    background: rgba(90, 190, 160, 0.25);
+}
+
+.card-footer p {
+    font-size: 14px;
+    color: #c5e6da;
+    white-space: nowrap;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .reports-card {
+        padding: 15px;
+    }
+
+    .report-item {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .report-item img {
+        width: 85px;
+        height: 75px;
+    }
+
+    .report-info h3 {
+        font-size: 15px;
+    }
+
+    .report-info p {
+        font-size: 12px;
+    }
+
+    .status {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+}
+
+
+/* NEW: colour for the "Work in progress" status (it had none, so it looked plain) */
+.progress {
+    color: #ffc58a;
+    background: rgba(240, 140, 50, 0.2);
+}

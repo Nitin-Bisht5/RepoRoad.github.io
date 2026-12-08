@@ -1,0 +1,203 @@
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #072622;
+    background-image: url('reporoad-road.svg'), url('reporoad-sky.svg');
+    background-repeat: no-repeat, no-repeat;
+    background-position: center bottom, center top;
+    background-size: 100% auto,100%  auto;
+}
+
+
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0, 460px);
+    gap: 50px;
+    align-items: center;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+}
+
+.form {
+    flex: 1 1 420px;
+    width:100%;
+    max-width:480px;
+    min-width:0;
+    margin:0 auto;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    animation:appear 0.8s ease;
+}
+@keyframes appear{
+    from{
+        /* opacity:0; */
+        transform: translateY(20px) scale(0.95);
+    }
+    to{
+        /* opacity:1; */
+        transform: translateY(0px) scale(1);
+    }
+}
+.bar{
+    width: 100%;
+    padding: 3px;
+    background-color: var(--bg);
+    border-radius:10px;
+    border:1px solid var(--line);
+    display:flex;
+    justify-content: space-between;
+    font-size: 1em;
+}
+.bar a{
+    text-decoration: none;
+    color:white;
+    width:50%;
+    margin:0;
+    text-align: center;
+    padding:5px;
+}
+.bar span {
+    border-radius:10px;
+    text-align: center;
+    padding:5px;
+    background-color: rgba(36, 139, 112, 0.25);
+    width:50%;
+    margin:0;
+    border: 1px solid var(--line);
+}
+label{
+    font-size: 0.9em;
+    color:#A9CFC4;
+}
+@media (max-width:900px) {
+    main{
+        grid-template-columns: minmax(0,1fr);
+        /* gap:40px; */
+        justify-items: center;
+    }
+}
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20width%3D%22200px%22%20height%3D%22200px%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20style%3D%22width%3A%20200px%3B%20height%3A%20200px%3B%20color%3A%20rgb(0%2C%200%2C%200)%3B%22%3E%3Cg%20id%3D%22SVGRepo_bgCarrier%22%20stroke-width%3D%220%22%2F%3E%3Cg%20id%3D%22SVGRepo_tracerCarrier%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cg%20id%3D%22SVGRepo_iconCarrier%22%3E%3C!--%20Uploaded%20to%3A%20SVG%20Repo%2C%20www.svgrepo.com%2C%20Generator%3A%20SVG%20Repo%20Mixer%20Tools%20--%3E%20%3Cpath%20d%3D%22M5%2021C5%2017.134%208.13401%2014%2012%2014C15.866%2014%2019%2017.134%2019%2021M16%207C16%209.20914%2014.2091%2011%2012%2011C9.79086%2011%208%209.20914%208%207C8%204.79086%209.79086%203%2012%203C14.2091%203%2016%204.79086%2016%207Z%22%20stroke%3D%22%23000000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+input::placeholder{
+    color:#A9CFC4;
+}
+input{
+    background-color: var(--bg);
+    border-radius:6px;
+    border:0.5px solid var(--line);
+    width:100%;
+    padding:10px;
+    color:white;
+}
+.button{
+    width:100%;
+    border:none;
+}
+.headings{
+    display:flex;
+    flex-direction: column;
+    gap:2px;
+}
+.sub{
+    color:#A9CFC4;
+}
+.switch{
+    font-size: 0.9em;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    width:100%;
+}
+.switcha{
+    text-decoration: none;
+    color:var(--accent);
+}
+.gap{
+    display:flex;
+    flex-direction: column;
+    gap:6px;
+    width:100%;
+}
+.gap input{
+    transition: border 0.3s ease;
+}
+.textheading{
+    display: flex;
+    flex-direction: column;
+    gap:4px;
+}
+.headwhite{
+    margin-bottom:0px;
+}
+.headgreen{
+    color:var(--accent);
+    margin-top: 0px;
+
+}
+.textheading p{
+    color:var(--text);
+    max-width: 44ch;
+}
+.forgot{
+    text-decoration: none;
+    color:var(--accent);
+    font-size: 0.9em;
+    width:100%;
+    text-align: center;
+}
+.forgot:hover{
+    text-decoration: underline;
+    color:aqua;
+}
+.password-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .password-wrapper input {
+      width: 100%;
+      padding: 10px 40px 10px 12px; /* Extra right padding prevents text from overlapping the icon */
+      /* font-size: 16px; */
+      /* border: 1px solid #ccc; */
+      /* border-radius: 6px; */
+      box-sizing: border-box;
+    }
+
+    /* Hide Microsoft Edge's built-in password reveal icon to prevent duplicate icons */
+    input::-ms-reveal,
+    input::-ms-clear {
+      display: none;
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      color: #555
+    }
+    .gap input:hover{
+        border: 1px solid var(--accent);
+    }

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens. Without this line, phones show a tiny zoomed-out desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoRoad - Safer Roads, Stronger Communities</title>
+
+  <!-- Optional fonts from Google Fonts. If there is no internet, the browser uses the fallback fonts listed in style.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="top">
+    <a class="logo" href="index.html">RepoRoad</a>
+
+    <!-- aria-current="page" tells screen readers (and our CSS) which page we are on -->
+    <nav class="links" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="map.html">Map</a>
+      <a href="report.html">Report</a>
+      <!-- <a href="profile.html">Profile</a> -->
+    </nav>
+
+    <a class="btn btn--small" href="register.html">Login / Sign up</a>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero__text">
+        <h1>Safer Roads,<br>Stronger Communities</h1>
+        <p class="hero__lead">
+          Spot a pothole, waterlogging or a broken streetlight? Report it in a minute,
+          let your neighbours confirm it, and watch it get fixed.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="report.html">Report a hazard</a>
+          <a class="btn btn--outline" href="map.html">View the map</a>
+        </div>
+      </div>
+
+      <!-- A small picture of a map, drawn with SVG (shapes written as code, no image file needed) -->
+      <div class="hero__recent">
+        
+<div class="reports-card">
+
+    <div class="card-header">
+        <div class="header-title">
+            <span class="megaphone">📢</span>
+            <h2>Recent Reports</h2>
+        </div>
+        <a href="map.html" class="viewall">View all →</a>
+    </div>
+
+    <!-- id="recent-list": home.js finds this box and fills it with the newest reports.
+         The 3 cards below are only a fallback that shows if the script does not load. -->
+    <div class="report-list" id="recent-list">
+
+        <div class="report-item">
+            <!-- <img src="images/pothole.jpg" alt="Pothole on road"> -->
+
+            <div class="report-info">
+                <h3>Large pothole</h3>
+                <p>📍 Sector 62, Noida</p>
+                <p>👥 Community report</p>
+            </div>
+
+            <span class="status reported">Reported</span>
+        </div>
+
+        <div class="report-item">
+            <!-- <img src="images/waterlogging.jpg" alt="Waterlogged road"> -->
+
+            <div class="report-info">
+                <h3>Waterlogging</h3>
+                <p>📍 Main Road, Noida</p>
+                <p>👥 Community report</p>
+            </div>
+
+            <span class="status review">Review</span>
+        </div>
+
+        <div class="report-item">
+            <!-- <img src="images/streetlight.jpg" alt="Broken streetlight"> -->
+
+            <div class="report-info">
+                <h3>Broken streetlight</h3>
+                <p>📍 Block C, Noida</p>
+                <p>👥 Community report</p>
+            </div>
+
+            <span class="status resolved">Resolved</span>
+        </div>
+
+    </div>
+
+    <div class="card-footer">
+        <span></span>
+        <p>🛡️ Together for safer roads</p>
+        <span></span>
+    </div>
+</div>
+<!-- <img src="traffic-cone-cone-svgrepo-com.png" class="cone"> -->
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="how">
+      <div class="wrap">
+        <h2>How RepoRoad works</h2>
+        <p class="section-sub">Four simple steps from spotting a hazard to seeing it fixed.</p>
+
+        <!-- An ordered list (ol) because these steps really happen in order -->
+        <ol class="steps">
+          <li class="card">
+            <h3>Report</h3>
+            <p>Add a photo, pick a category and your location is filled in for you.</p>
+          </li>
+          <li class="card">
+            <h3>Verify</h3>
+            <p>Neighbours upvote, comment and confirm the hazard is real.</p>
+          </li>
+          <li class="card">
+            <h3>Track</h3>
+            <p>Follow it from Reported to Review to Work in Progress.</p>
+          </li>
+          <li class="card">
+            <h3>Resolved</h3>
+            <p>See before and after photos as proof that it was fixed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="types wrap">
+      <h2>What you can report</h2>
+      <p class="section-sub">Pick a type to see those hazards on the map.</p>
+      <ul class="chips">
+        <li><a href="map.html">Pothole</a></li>
+        <li><a href="map.html">Waterlogging</a></li>
+        <li><a href="map.html">Road damage</a></li>
+        <li><a href="map.html">Streetlight</a></li>
+        <li><a href="map.html">Manhole</a></li>
+      </ul>
+    </section>
+
+    <!-- ================= CALL TO ACTION ================= -->
+    <section class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Join your neighbourhood on RepoRoad</h2>
+          <p>Create a free account to report hazards, vote and track repairs.</p>
+        </div>
+        <a class="btn btn--dark" href="login.html">Sign up free</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer wrap">
+    <span>RepoRoad | Safer Roads, Stronger Communities</span>
+    <span>Design Thinking Project | Group 9</span>
+  </footer>
+
+  <!-- data.js has the shared list of reports; home.js (needs that list) builds the Recent Reports cards -->
+  <script src="script.js"></script>
+  <!-- <script src="home.js"></script> -->
+
+</body>
+</html>

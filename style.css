@@ -1,0 +1,239 @@
+/* =====================================================
+   RepoRoad - SHARED styles (used by every page)
+   Sections: 1 Variables, 2 Basics, 3 Top bar, 4 Buttons,
+             9 Footer, 10 Phone layout (menu)
+   Page-only styles live in home.css, map.css, etc.
+   ===================================================== */
+
+
+/* ---------- 1. VARIABLES ----------
+   ":root" means the whole page. A name starting with -- is a variable.
+   Change a colour here once and it changes everywhere var(--name) is used. */
+:root {
+  --bg:         #0B2B26;   /* page background (deep green) */
+  --bg-soft:    #0F342E;   /* slightly lighter band for the "How it works" section */
+  --card:       #12403A;   /* cards and the map box */
+  --line:       #1F5C53;   /* thin borders */
+  --text:       #E8F5F0;   /* main text */
+  --muted:      #C5E3DA;   /* secondary text */
+  --accent:     #34D399;   /* bright green for buttons */
+  --accent-ink: #052E25;   /* dark text that sits on top of the accent colour */
+  --navborder: #5b6f64;
+
+  /* Hazard colours - the same ones used on the Map page later */
+  --c-pothole: #FBBF24;
+  --c-water:   #60A5FA;
+  --c-damage:  #F87171;
+  --c-light:   #C084FC;
+  --c-manhole: #4ADE80;
+
+  /* Font lists: the browser uses the first font it has, then the next one */
+  --font-body: Inter, system-ui, "Segoe UI", Arial, sans-serif;
+  --font-head: "Space Grotesk", Inter, system-ui, "Segoe UI", Arial, sans-serif;
+}
+html{
+  scroll-behavior: smooth;
+}
+.Pothole {
+    fill: var(--c-pothole);
+    background: var(--c-pothole);
+}
+
+.water {
+    fill: var(--c-water);
+    background: var(--c-water);
+}
+
+.Road {
+    fill: var(--c-damage);
+    background: var(--c-damage);
+}
+
+.Street {
+    fill: var(--c-light);
+    background: var(--c-light);
+}
+
+.Hole {
+    fill: var(--c-manhole);
+    background: var(--c-manhole);
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* ---------- 2. BASICS ---------- */
+
+/* border-box = padding and border are counted INSIDE the width you set.
+   Without this, a box with width:100% and padding would stick out of the screen. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;                         /* browsers add a default margin; remove it */
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;                  /* space between lines of text */
+  /* background:
+                radial-gradient(900px 520px at 12% -5%,  var(--accent-ink), transparent 62%),
+                radial-gradient(800px 520px at 100% 100%, #032d1b 0%, transparent 65%),
+                var(--bg-soft); */
+  /* background-attachment: fixed; */
+}
+
+h1, h2, h3 { font-family: var(--font-head); color: #fff; margin: 0; }
+p { margin: 0; }
+a { text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* .wrap = a centred column. max-width stops it getting too wide on big screens.
+   "margin: 0 auto" splits the left-over space equally left and right = centred. */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Visible outline when someone uses the keyboard (Tab key).
+   :focus-visible does NOT show the outline for normal mouse clicks. */
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* The "Skip to content" link: parked above the screen (top: -60px),
+   and moved into view only when it gets keyboard focus. */
+/* .skip {
+  position: absolute;
+  top: -60px;
+  left: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 100;
+}
+.skip:focus { top: 12px; } */
+
+
+/* ---------- 3. TOP BAR ---------- */
+
+.top {
+  width: calc(100% - 32px);          /* full width minus 16px of gap on each side */
+  max-width: 1520px;
+  margin: 12px auto 0;               /* 12px from the top, centred sideways */
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: rgba(15, 52, 46, 0.5);
+  border-bottom: 1px solid var(--navborder);
+  border-radius: 100px;
+  position: sticky;
+  top: 12px;                         /* the gap it keeps from the top while scrolling */
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);   /* the -webkit- copy is for Safari */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 24px;
+  color: #fff;
+  margin-right: auto;                /* auto margin eats all free space, pushing the menu and button to the right */
+}
+
+.links { display: flex; gap: 28px; }
+.links a { color: #A9CFC4; font-weight: 500; font-size: 15px; padding: 6px 0; }
+.links a:hover { color: #fff; }
+
+/* [aria-current="page"] selects the link for the page we are on.
+   The bottom border shows the visitor where they are. */
+.links a[aria-current="page"] {
+  color: #fff;
+  border-bottom: 2px solid var(--accent);
+}
+
+
+/* ---------- 4. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 26px;                /* tall enough to tap easily on a phone */
+  border-radius: 12px;
+  transition: filter 0.15s;          /* makes the hover change smooth instead of sudden */
+}
+.btn:hover { filter: brightness(1.1); }   /* filter: brightness makes it 10% lighter */
+
+.btn--small   { font-size: 15px; padding: 11px 20px; border-radius: 10px; }
+.btn--outline { background: transparent; color: var(--text); border: 1.5px solid #6EE7B7; padding: 12.5px 26px; }
+.btn--dark    { background: var(--accent-ink); color: #fff; }
+
+
+/* ---------- 9. FOOTER ---------- */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  padding-bottom: 40px;
+  color: #A9CFC4;
+  font-size: 14px;
+}
+
+
+/* ---------- 10. PHONE LAYOUT ----------
+   Everything inside @media applies ONLY when the screen is 720px wide or less.
+   This is the "bottom navigation bar" from our responsive design slide. */
+@media (max-width: 720px) {
+
+  body { padding-bottom: 72px; }     /* leave room so the bottom bar does not cover the footer */
+
+  .top { padding: 16px 20px; }
+  
+  .top {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-soft);
+  }
+
+  /* position: fixed pins the menu to the screen (not the page), so it stays
+     visible while scrolling. bottom: 0 puts it at the bottom edge. */
+  .links {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;                     /* z-index decides what sits on top; higher = in front */
+    justify-content: space-around;
+    gap: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding: 6px 8px;
+  }
+  .links a {
+    padding: 14px 12px;              /* big tap area for thumbs */
+    font-size: 16px;
+    border-bottom: 0;
+  }
+  .links a[aria-current="page"] { color: var(--accent); }
+}
+
+
+/* ---------- ACCESSIBILITY: reduced motion ----------
+   Some people turn on "reduce motion" in their device settings.
+   If so, we remove our small animations. */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

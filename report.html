@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a hazard - RepoRoad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Leaflet's styles go BEFORE report.css so our rules can override them -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">RepoRoad</a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="map.html">Map</a>
+      <a href="report.html" aria-current="page">Report</a>
+      <!-- <a href="profile.html">Profile</a> -->
+    </nav>
+    <a class="btn btn--small" href="register.html">Login / Sign up</a>
+  </header>
+
+  <main>
+    <h1>Report a hazard</h1>
+    <p class="lead">It takes about a minute. Your report appears on the map for your neighbours to confirm.</p>
+
+    <div class="report-layout">
+
+      <!-- ================= THE FORM ================= -->
+      <!-- "required" fields: the browser blocks an empty submit by itself, no JavaScript needed -->
+      <form id="report-form" class="card form" action="#">
+
+        <!-- 1. Category. Radios with the SAME values as the Map page and the sample data. -->
+        <!-- role="group" + aria-labelledby gives the radios a shared name for screen readers ("What kind of hazard is it?") -->
+        <div class="field" role="group" aria-labelledby="cat-lbl">
+          <span class="lbl" id="cat-lbl">1. What kind of hazard is it?</span>
+          <div class="capsule">
+            <input type="radio" class="gh" name="cat" id="c-pothole" value="pothole" checked>
+            <label class="cap" for="c-pothole"><i class="Pothole dot"></i>Pothole</label>
+
+            <input type="radio" class="gh" name="cat" id="c-water" value="water">
+            <label class="cap" for="c-water"><i class="water dot"></i>Waterlogging</label>
+
+            <input type="radio" class="gh" name="cat" id="c-damage" value="damage">
+            <label class="cap" for="c-damage"><i class="Road dot"></i>Road damage</label>
+
+            <input type="radio" class="gh" name="cat" id="c-light" value="light">
+            <label class="cap" for="c-light"><i class="Street dot"></i>Streetlight</label>
+
+            <input type="radio" class="gh" name="cat" id="c-manhole" value="manhole">
+            <label class="cap" for="c-manhole"><i class="Hole dot"></i>Manhole</label>
+          </div>
+        </div>
+
+        <!-- 2. Photo. The real file input is hidden; the label below is the box people click. -->
+        <div class="field">
+          <span class="lbl">2. Add a photo <span class="optional">(optional)</span></span>
+          <!-- accept="image/*": only images; on a phone it also offers the camera -->
+          <input type="file" class="vh" id="photo" name="photo" accept="image/*">
+          <label class="dropzone" for="photo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>
+            </svg>
+            <strong>Take a photo or choose one</strong>
+            <span>JPG or PNG. A clear photo helps the community confirm it.</span>
+          </label>
+          <!-- Empty on purpose: JavaScript will put the chosen photo here -->
+          <img id="photo-preview" alt="Preview of your photo" hidden>
+        </div>
+
+        <!-- 3. Title -->
+        <div class="field">
+          <label class="lbl" for="title">3. Short title</label>
+          <input class="fld" id="title" name="title" type="text" placeholder="For example: Large pothole near market" required>
+        </div>
+
+        <!-- 4. Location -->
+        <div class="field">
+          <label class="lbl" for="location">4. Where is it?</label>
+          <div class="loc-row">
+            <input class="fld" id="location" name="location" type="text" placeholder="Search an address or drop the pin on the map" required>
+            <!-- type="button" so clicking it does NOT submit the form -->
+            <button type="button" class="btn btn--small btn--outline" id="use-location">Use my location</button>
+          </div>
+          <p class="hint">Your GPS position is filled in automatically. You can move the pin to fix it.</p>
+          <!-- Hidden boxes that will hold the exact pin position (numbers), filled by JavaScript -->
+          <input type="hidden" id="lat" name="lat">
+          <input type="hidden" id="lng" name="lng">
+        </div>
+
+        <!-- 5. Description -->
+        <div class="field">
+          <label class="lbl" for="desc">5. Describe it</label>
+          <textarea class="fld" id="desc" name="desc" rows="4" placeholder="What is it, where exactly, and why is it dangerous?"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn submit">Submit report</button>
+          <a class="btn btn--outline" href="map.html">Cancel</a>
+        </div>
+
+        <!-- Empty on purpose: JavaScript writes messages here, like "Report saved" -->
+        <p id="form-msg" class="form-msg" role="status"></p>
+      </form>
+
+      <!-- ================= SIDE COLUMN ================= -->
+      <aside class="side">
+
+        <section class="card side-card">
+          <h2>Pin the location</h2>
+          <!-- Leaflet draws the small map in this empty box -->
+          <div id="pick-map"></div>
+          <p class="hint">Drag the pin to the exact spot.</p>
+        </section>
+
+        <!-- Hidden until JavaScript finds a similar report nearby, then it fills the empty parts and shows the card -->
+        <section class="card side-card" id="similar" hidden>
+          <span class="badge">Similar report nearby</span>
+          <h2 id="similar-title"></h2>
+          <p class="similar-meta" id="similar-meta"></p>
+          <p>Is this the same hazard? Upvoting helps it get fixed faster than a second report.</p>
+          <div class="actions">
+            <a class="btn btn--small" id="similar-upvote" href="#">Upvote that report</a>
+            <a class="btn btn--small btn--outline" id="similar-different" href="#">Mine is different</a>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Leaflet first (script.js uses it), then our one script for the whole website -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

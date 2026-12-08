@@ -1,0 +1,284 @@
+main {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 12px;
+    display: flex;
+    justify-content: space-between;
+    /* sidebar on the left, map on the right */
+    gap: 20px;
+}
+
+
+
+.map {
+    position: relative;   /* anchor for anything placed inside the map box */
+    z-index: 0;           /* makes the map its own stacking layer, so Leaflet's buttons (z-index up to 1000)
+                             can never float above your sticky top bar */
+    overflow: hidden;     /* cuts the map at the rounded corners */
+    min-width: 0;         /* lets this flex item shrink instead of pushing the page wider */
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    flex: 1;
+    height: 560px;
+}
+
+.cat {
+    width: 360px;
+    flex: none;
+    /* don't shrink the sidebar when the window is narrow */
+    height: 560px;
+    border: none;
+    border-radius: 10px;
+    /* background-color: rgba(109, 16, 16, 0.5); */
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bar {
+    position: relative;
+}
+
+input.search {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background-color: var(--card);
+    color: white;
+    font-size: 15px;
+    margin-bottom: 12px;
+    /* position:relative; */
+}
+
+label.search {
+    position: absolute;
+    top: 10px;
+    left: 7px;
+    color: #A9CFC4;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    transition: opacity 0.15s;
+}
+
+label.search svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+}
+
+input.search:hover {
+    border: 1px solid black;
+}
+
+input.search:focus+label.search,
+input.search:not(:placeholder-shown)+label.search {
+    opacity: 0;
+}
+
+input.search:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.capsule {
+    position: relative;   /* keeps the hidden radio buttons from making the page jump */
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.cap {
+    border-radius: 70px;
+    border: 1px solid var(--line);
+    background-color: var(--card);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+}
+
+.cap b {
+    font-size: 0.9em;
+    color: #A9CFC4;
+}
+
+.gh {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.gh:checked+.cap {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+
+}
+
+.gh:checked+.cap b {
+    color: #052E25;
+
+}
+
+.report-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.report-line h3 {
+    color: white;
+    font-size: 16px;
+}
+
+.report-line span {
+    color: #A9CFC4;
+    font-size: 14px;
+}
+
+.reports {
+    display: flex;
+    flex-direction: column;
+    flex: 1;              /* the reports area takes the rest of the sidebar height */
+    min-height: 0;        /* a flex item will not shrink below its content unless you allow it; this lets the list scroll */
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.reportlist {
+    list-style: none;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;     /* scrolls when there are more cards than fit */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2px;         /* room so the selected card's outline is not cut off */
+}
+
+.report {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+.report h3 {
+    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.report h3 .dot {
+    margin-right: 8px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #A9CFC4;
+}
+.badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #1B5249;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* ===== Selected card, keyboard focus ===== */
+.report { cursor: pointer; }
+.report[aria-current="true"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+.report-empty {
+    color: #A9CFC4;
+    font-size: 14px;
+    padding: 14px 16px;
+}
+
+/* The radio buttons are hidden, so show the keyboard focus on the capsule next to them */
+.gh:focus-visible + .cap { outline: 3px solid var(--accent); }
+
+/* ===== Leaflet map ===== */
+#map {
+    width: 100%;
+    height: 100%;         /* Leaflet draws NOTHING if #map has no height */
+    background: #0E3631;
+}
+
+/* Map pin: a square with three round corners, turned 45 degrees so the sharp corner points down.
+   The colour comes from the same classes as the dots (Pothole, water, Road, Street, Hole). */
+.pin {
+    position: relative;
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2px solid var(--bg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+/* the small dark hole in the middle of the pin */
+.pin::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    transform: translate(-50%, -50%);
+}
+/* map.js adds "is-selected" to the pin whose popup is open: a white ring around it */
+.is-selected .pin { box-shadow: 0 0 0 3px #fff, 0 2px 8px rgba(0, 0, 0, 0.5); }
+
+/* Restyle Leaflet's white popup so it matches our dark cards */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--accent);
+}
+.leaflet-popup-content { margin: 14px 16px; font-family: var(--font-body); }
+.leaflet-popup-content p { margin: 0 0 8px; }   /* Leaflet adds big gaps around <p> by default */
+.leaflet-container a.leaflet-popup-close-button { color: #A9CFC4; }
+.popup-title { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: #fff; }
+.popup-text  { font-size: 14px; color: var(--muted); }
+
+
+@media (max-width: 720px) {
+
+  main {
+    flex-direction: column;          /* stack everything vertically */
+    padding: 16px 16px 24px;
+  }
+
+  /* display: contents makes the <aside> box "disappear" while its children stay.
+     That lets .tools and .reports be re-ordered separately from the map. */
+  .cat { display: contents; }
+
+  .bar     { order: 1; }
+  .capsule { order: 1; }
+  .map { order: 2; flex: none; height: 460px; }
+  .reports   { order: 3; }
+
+  .reports { flex: none; }
+}

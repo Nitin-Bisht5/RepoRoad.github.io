@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="logiin.css">
+</head>
+
+<body>
+    <header class="top">
+        <a class="logo" href="index.html">RepoRoad</a>
+
+        <!-- aria-current="page" tells screen readers (and our CSS) which page we are on -->
+        <nav class="links" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="map.html">Map</a>
+            <a href="report.html">Report</a>
+            <!-- <a href="profile.html">Profile</a> -->
+        </nav>
+
+        <a class="btn btn--small" href="login.html" aria-current="page">Login / Sign up</a>
+    </header>
+    <main>
+        <section class="text">
+            <div class="textheading">
+                <h1 class="headwhite">Be the reason your</h1>
+                <h1 class="headgreen">road gets fixed.</h1>
+                <p>Report hazards. confirm what your neighbours spot, and follow each fix.</p>
+            </div>
+        </section>
+        <form id='registerForm' class="form">
+            <div class="bar">
+                <a href="register.html">Sign Up</a>
+                <span>Login</span>
+            </div>
+            <div class="headings">
+                <h1>Welcome back!</h1>
+                <p class="sub"></p>
+            </div>
+            <div class="gap">
+                <label for='email'>Email</label>
+                <input type='email' id='email' name='email' placeholder="you@example.com" required>
+            </div>
+            <div class="gap">
+                <label for='password'>Password</label>
+                <div class="password-wrapper">
+                <input type='password' id='passwordInput' name='password' minlength='8' placeholder="At least 8 characters"
+                    required>
+            
+            <button type="button" id="togglePassword" class="toggle-btn" aria-label="Show password">
+                <!-- Eye Icon (Show) -->
+                <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </button></div>
+        </div>
+            <a href="register.html" class="forgot">Forgot your password?</a>
+            <button type='submit' class='btn button'>Login ➔</button>
+            <div class="switch">
+                <p class="switchp">New to RepoRoad? <a href="Register.html" class="switcha">Create an account!</a></p>
+            </div>
+        </form>
+    </main>
+    <script>
+    const passwordInput = document.getElementById('passwordInput');
+    const toggleBtn = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    // SVG paths for open and closed eye states
+    const eyeOpen = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+    const eyeClosed = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      
+      // Toggle input type
+      passwordInput.type = isPassword ? 'text' : 'password';
+      
+      // Swap icon and update accessibility label
+      eyeIcon.innerHTML = isPassword ? eyeClosed : eyeOpen;
+      toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+  </script>
+</body>
+
+</html>
