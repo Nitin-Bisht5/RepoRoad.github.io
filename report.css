@@ -407,3 +407,9 @@ button.btn:not(.btn--outline) {
         height: 250px;
     }
 }
+@media (max-width:416px) {
+    .boxcontainer {
+        flex-direction: column;
+    }
+    
+}
