@@ -327,8 +327,9 @@ function initReport() {
   const latBox    = document.getElementById('lat');
   const lngBox    = document.getElementById('lng');
   const gpsBtn    = document.getElementById('use-location');
-  const photoBox  = document.getElementById('photo');
-  const preview   = document.getElementById('photo-preview');
+  const photoBoxes = form.querySelectorAll('input[type="file"][name="photo"]');
+const preview = document.getElementById('photo-preview');
+const removePhoto = document.getElementById('remove-photo');
   const similar   = document.getElementById('similar');
   const upvoteBtn = document.getElementById('similar-upvote');
   const diffBtn   = document.getElementById('similar-different');
@@ -343,7 +344,27 @@ function initReport() {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(pickMap);
+  const mapCard = document.getElementById('location-map-card');
+const desktopSlot = mapCard.parentElement;
+const mobileSlot = document.getElementById('mobile-map-slot');
 
+const mobileView = window.matchMedia('(max-width: 931px)');
+
+function moveMap() {
+    if (mobileView.matches) {
+        mobileSlot.appendChild(mapCard);
+    } else {
+        desktopSlot.prepend(mapCard);
+    }
+
+    requestAnimationFrame(() => {
+        pickMap.invalidateSize();
+    });
+}
+
+moveMap();
+
+mobileView.addEventListener('change', moveMap);
   // Show the existing reports as small coloured dots, so people can see what is already reported.
   // The colours are read from the CSS variables, e.g. "--c-pothole" (the same ones the pins use).
   const css = getComputedStyle(document.documentElement);
@@ -450,23 +471,57 @@ function initReport() {
   });
 
 
-  /* ----- 5c. Photo preview ----- */
-  let previewUrl = null;
-  photoBox.addEventListener('change', () => {
-    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }   // free the memory of the old preview
-    const file = photoBox.files[0];
-    if (!file) { preview.hidden = true; return; }
-    if (!file.type.startsWith('image/')) {
-      say('Please choose an image file (JPG or PNG).');
-      photoBox.value = '';
-      preview.hidden = true;
-      return;
+ /* ----- 5c. Photo preview ----- */
+
+let previewUrl = null;
+let selectedPhoto = null;
+
+function clearPhoto() {
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
     }
-    previewUrl = URL.createObjectURL(file);      // a temporary address for the chosen file
-    preview.src = previewUrl;
-    preview.hidden = false;
+
+    selectedPhoto = null;
+
+    photoBoxes.forEach(input => {
+        input.value = '';
+    });
+
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    removePhoto.hidden = true;
+}
+
+photoBoxes.forEach(input => {
+    input.addEventListener('change', () => {
+        const file = input.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            input.value = '';
+            say('Please choose an image file (JPG or PNG).');
+            return;
+        }
+
+        clearPhoto();
+
+        selectedPhoto = file;
+        previewUrl = URL.createObjectURL(file);
+
+        preview.src = previewUrl;
+        preview.hidden = false;
+        removePhoto.hidden = false;
+
+        say('');
+    });
+});
+
+removePhoto.addEventListener('click', () => {
+    clearPhoto();
     say('');
-  });
+});
 
 
   /* ----- 5d. Duplicate detection ----- */
@@ -561,7 +616,7 @@ function initReport() {
       created: new Date().toISOString()
     };
     form.querySelector('.submit').disabled = true;                   // stop double submits while the photo is processed
-    const photo = await shrinkPhoto(photoBox.files[0]);
+    const photo = await shrinkPhoto(selectedPhoto);
     if (photo) report.photo = photo;
 
     const saved = loadStored(SAVED_KEY, []);

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,13 +8,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <!-- Leaflet's styles go BEFORE report.css so our rules can override them -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="report.css">
 </head>
+
 <body>
   <header class="top">
     <a class="logo" href="index.html">RepoRoad</a>
@@ -62,29 +66,85 @@
         <div class="field">
           <span class="lbl">2. Add a photo <span class="optional">(optional)</span></span>
           <!-- accept="image/*": only images; on a phone it also offers the camera -->
-          <input type="file" class="vh" id="photo" name="photo" accept="image/*" capture ="environment">
-          <label class="dropzone" for="photo">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>
-            </svg>
-            <strong>Take a photo or choose one</strong>
-            <span>JPG or PNG. A clear photo helps the community confirm it.</span>
-          </label>
-          <!-- Empty on purpose: JavaScript will put the chosen photo here -->
+          <span class="warning">Only take photo when safely stopped!</span>
+
+          <div class="boxcontainer">
+
+            <div class="desktopbox">
+              <input type="file" class="vh" id="photo" name="photo" accept="image/*">
+              <label class="dropzone" for="photo">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+                <strong>Take a photo or choose one</strong>
+                <span>JPG or PNG. A clear photo helps the community confirm it.</span>
+              </label>
+              <!-- Empty on purpose: JavaScript will put the chosen photo here -->
+
+            </div>
+            <div class="mobilebox1">
+              <input type="file" class="vh" id="camera" name="photo" accept="image/*" capture="environment">
+
+              <label class="dropzone" for="camera">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+                <strong>Take a photo</strong>
+              </label>
+              <!-- Empty on purpose: JavaScript will put the chosen photo here -->
+
+            </div>
+            <div class="mobilebox2">
+              <input type="file" class="vh" id="gallery" name="photo" accept="image/*">
+
+              <label class="dropzone" for="gallery">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="m21 15-5-5L5 21" />
+                </svg>
+                <strong>Choose from gallery</strong>
+              </label>
+              <!-- Empty on purpose: JavaScript will put the chosen photo here -->
+
+            </div>
+          </div>
           <img id="photo-preview" alt="Preview of your photo" hidden>
+
+          <button type="button" id="remove-photo" class="Removebutton" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg"
+     width="16" height="16" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor"
+     stroke-width="1.8" stroke-linecap="round"
+     stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 6h18"/>
+    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+    <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+    <path d="M10 11v6"/>
+    <path d="M14 11v6"/>
+</svg>
+            Remove photo
+          </button>
         </div>
 
         <!-- 3. Title -->
         <div class="field">
           <label class="lbl" for="title">3. Short title</label>
-          <input class="fld" id="title" name="title" type="text" placeholder="For example: Large pothole near market" required>
+          <input class="fld" id="title" name="title" type="text" placeholder="For example: Large pothole near market"
+            required>
         </div>
 
         <!-- 4. Location -->
         <div class="field">
           <label class="lbl" for="location">4. Where is it?</label>
           <div class="loc-row">
-            <input class="fld" id="location" name="location" type="text" placeholder="Search an address or drop the pin on the map" required>
+            <input class="fld" id="location" name="location" type="text"
+              placeholder="Search an address or drop the pin on the map" required>
             <!-- type="button" so clicking it does NOT submit the form -->
             <button type="button" class="btn btn--small btn--outline" id="use-location">Use my location</button>
           </div>
@@ -92,12 +152,14 @@
           <!-- Hidden boxes that will hold the exact pin position (numbers), filled by JavaScript -->
           <input type="hidden" id="lat" name="lat">
           <input type="hidden" id="lng" name="lng">
+          <div id="mobile-map-slot"></div>
         </div>
 
         <!-- 5. Description -->
         <div class="field">
           <label class="lbl" for="desc">5. Describe it</label>
-          <textarea class="fld" id="desc" name="desc" rows="4" placeholder="What is it, where exactly, and why is it dangerous?"></textarea>
+          <textarea class="fld" id="desc" name="desc" rows="4"
+            placeholder="What is it, where exactly, and why is it dangerous?"></textarea>
         </div>
 
         <div class="actions">
@@ -112,7 +174,7 @@
       <!-- ================= SIDE COLUMN ================= -->
       <aside class="side">
 
-        <section class="card side-card">
+        <section class="card side-card" id="location-map-card">
           <h2>Pin the location</h2>
           <!-- Leaflet draws the small map in this empty box -->
           <div id="pick-map"></div>
@@ -139,4 +201,5 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
 </body>
+
 </html>
