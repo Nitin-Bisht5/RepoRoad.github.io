@@ -135,7 +135,7 @@
         <!-- 3. Title -->
         <div class="field">
           <label class="lbl" for="title">3. Short title</label>
-          <input class="fld" id="title" name="title" type="text" placeholder="For example: Large pothole near market"
+          <input class="fld" id="title" name="title" type="text" placeholder="For example: Large pothole near market (Atleast 5 characters)" minlength="5" maxlength="80"
             required>
         </div>
 
@@ -159,7 +159,7 @@
         <div class="field">
           <label class="lbl" for="desc">5. Describe it</label>
           <textarea class="fld" id="desc" name="desc" rows="4"
-            placeholder="What is it, where exactly, and why is it dangerous?"></textarea>
+            placeholder="What is it, where exactly, and why is it dangerous?" maxlength="200" required></textarea>
         </div>
 
         <div class="actions">
